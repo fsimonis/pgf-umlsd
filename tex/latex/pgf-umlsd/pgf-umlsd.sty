@@ -304,6 +304,18 @@ node
 % This function makes the call later.
 \newcommand{\postlevel}{\addtocounter{seqlevel}{+1}}
 
+% This function creates a named level mark
+\newcommand{\marklevel}[1]{%
+  \expandafter\xdef\csname seqlevel@#1\endcsname{\arabic{seqlevel}}%
+}
+
+% This function jumps to a named level mark
+\newcommand{\jumplevel}[1]{%
+  \@ifundefined{seqlevel@#1}
+    {\PackageError{mystyle}{Unknown level mark '#1'}{}}
+    {\setcounter{seqlevel}{\csname seqlevel@#1\endcsname}}%
+}
+
 % a block box with caption
 % \begin{sdblock}[caption background color]{caption}{comments}
 % \end{sdblock}
