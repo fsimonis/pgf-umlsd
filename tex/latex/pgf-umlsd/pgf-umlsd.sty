@@ -299,10 +299,10 @@ node
 \newcommand{\setthreadbias}[1]{\global\def\threadbias{#1}}
 
 % This function makes the call earlier.
-\newcommand{\prelevel}{\addtocounter{seqlevel}{-1}}
+\newcommand{\prelevel}[1][1]{\addtocounter{seqlevel}{-#1}}
 
 % This function makes the call later.
-\newcommand{\postlevel}{\addtocounter{seqlevel}{+1}}
+\newcommand{\postlevel}[1][1]{\addtocounter{seqlevel}{+#1}}
 
 % a block box with caption
 % \begin{sdblock}[caption background color]{caption}{comments}
